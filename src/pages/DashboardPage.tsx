@@ -1,11 +1,10 @@
-import { Compass, Plus } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { ErrorState, LoadingState } from '@/components/feedback/StateBlock';
-import { Button } from '@/components/ui/button';
-import { DashboardKpiRow } from '@/features/dashboard/DashboardKpiRow';
-import { DashboardOverviewChart } from '@/features/dashboard/DashboardOverviewChart';
-import { DashboardTablesRow } from '@/features/dashboard/DashboardTablesRow';
-import { DashboardTeamSummary } from '@/features/dashboard/DashboardTeamSummary';
+import { DashboardAssignmentsSection } from '@/features/dashboard/DashboardAssignmentsSection';
+import { DashboardCalendarCard } from '@/features/dashboard/DashboardCalendarCard';
+import { DashboardHeroRow } from '@/features/dashboard/DashboardHeroRow';
+import { DashboardProgressRow } from '@/features/dashboard/DashboardProgressRow';
+import { DashboardRightPanels } from '@/features/dashboard/DashboardRightPanels';
+import { DashboardTodoSection } from '@/features/dashboard/DashboardTodoSection';
 import { useAuth } from '@/hooks/useAuth';
 import { useDashboardData } from '@/hooks/useDashboardData';
 
@@ -18,38 +17,20 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight">
-            {pengguna ? `Dashboard · ${pengguna.namaLengkap.split(' ')[0]}` : 'Dashboard TEAMUP'}
-          </h1>
+      <DashboardHeroRow pengguna={pengguna} kompetisi={data.kompetisi} />
+
+      <div className="grid items-start gap-5 xl:grid-cols-12">
+        <div className="space-y-5 xl:col-span-8">
+          <DashboardProgressRow pengguna={pengguna} data={data} />
+          <DashboardTodoSection tim={data.tim} rekrutmen={data.rekrutmen} />
+          <DashboardAssignmentsSection rekrutmen={data.rekrutmen} kompetisi={data.kompetisi} />
         </div>
-        <div className="flex items-center gap-2">
-          {pengguna && (
-            <Button asChild size="sm" variant="outline">
-              <Link to="/talenta">
-                <Compass className="h-3.5 w-3.5 text-primary" />
-                Talenta
-              </Link>
-            </Button>
-          )}
-          <Button asChild size="sm">
-            <Link to={pengguna ? '/rekrutmen?buat=1' : '/rekrutmen'}>
-              <Plus className="h-3.5 w-3.5" />
-              {pengguna ? 'Rekrutmen' : 'Jelajahi'}
-            </Link>
-          </Button>
+
+        <div className="space-y-4 xl:col-span-4">
+          <DashboardCalendarCard kompetisi={data.kompetisi} />
+          <DashboardRightPanels notifikasi={data.notifikasiTerbaru} undangan={data.undanganTerbaru} onReload={reload} />
         </div>
       </div>
-
-      <DashboardKpiRow pengguna={pengguna} data={data} />
-
-      <div className="grid gap-4 lg:grid-cols-12">
-        <DashboardOverviewChart tim={data.tim} kompetisi={data.kompetisi} sudahMasuk={Boolean(pengguna)} />
-        <DashboardTeamSummary pengguna={pengguna} tim={data.tim} />
-      </div>
-
-      <DashboardTablesRow kompetisi={data.kompetisi} rekrutmen={data.rekrutmen} />
     </div>
   );
 }

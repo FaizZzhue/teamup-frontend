@@ -1,5 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
+import type { Kecocokan } from './kecocokan';
 import type { Kompetisi } from './kompetisi';
+import type { Notifikasi } from './komunikasi';
 import type { Rekrutmen } from './rekrutmen';
 import type { Tim } from './tim';
 
@@ -22,5 +24,7 @@ export interface DashboardData {
   rekrutmen: Rekrutmen[];
   tim: Tim[];
   undanganMasuk: number;
+  undanganTerbaru: Kecocokan | null;
   notifikasiBelumDibaca: number;
+  notifikasiTerbaru: Notifikasi | null;
 }
