@@ -77,7 +77,7 @@ export function DashboardTodoSection({ tim, rekrutmen }: DashboardTodoSectionPro
                 to={item.to}
                 className={
                   isDarkCard
-                    ? 'flex min-h-[126px] flex-col justify-between rounded-2xl bg-obsidian p-4 text-white transition-transform hover:-translate-y-0.5'
+                    ? 'flex min-h-[126px] flex-col justify-between rounded-2xl bg-obsidian p-4 text-obsidian-foreground transition-transform hover:-translate-y-0.5'
                     : 'flex min-h-[126px] flex-col justify-between rounded-2xl border border-border bg-background/70 p-4 text-foreground transition-transform hover:-translate-y-0.5'
                 }
               >
@@ -86,8 +86,8 @@ export function DashboardTodoSection({ tim, rekrutmen }: DashboardTodoSectionPro
                   <span
                     className={
                       isDarkCard
-                        ? 'shrink-0 rounded-lg bg-white px-2.5 py-0.5 text-[10px] font-bold text-zinc-900'
-                        : 'shrink-0 rounded-lg bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold text-orange-700 dark:bg-orange-500/20 dark:text-orange-300'
+                        ? 'shrink-0 rounded-lg bg-white px-2.5 py-0.5 text-[10px] font-bold text-zinc-900 dark:bg-zinc-900 dark:text-white'
+                        : 'shrink-0 rounded-lg bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold text-orange-800 dark:bg-orange-500/20 dark:text-orange-300'
                     }
                   >
                     {item.status}
@@ -98,14 +98,14 @@ export function DashboardTodoSection({ tim, rekrutmen }: DashboardTodoSectionPro
                   <span
                     className={
                       isDarkCard
-                        ? 'max-w-[140px] truncate rounded-lg bg-accent px-2.5 py-1 text-[10px] font-bold text-amber-900'
+                        ? 'max-w-[140px] truncate rounded-lg bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-900 dark:bg-amber-200 dark:text-amber-950'
                         : 'max-w-[140px] truncate rounded-lg bg-sky-100 px-2.5 py-1 text-[10px] font-bold text-sky-800 dark:bg-sky-500/20 dark:text-sky-300'
                     }
                   >
                     {item.tag}
                   </span>
                   <div className="flex items-center gap-1.5 text-[11px]">
-                    <span className={isDarkCard ? 'max-w-[90px] truncate text-zinc-300' : 'max-w-[90px] truncate text-muted-foreground'}>{item.orang}</span>
+                    <span className={isDarkCard ? 'max-w-[90px] truncate opacity-75' : 'max-w-[90px] truncate text-muted-foreground'}>{item.orang}</span>
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
                       {ambilInisial(item.orang)}
                     </span>

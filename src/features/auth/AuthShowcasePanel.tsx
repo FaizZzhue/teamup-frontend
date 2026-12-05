@@ -4,30 +4,30 @@ import { CategoryArtwork } from '@/features/dashboard/CategoryArtwork';
 
 export function AuthShowcasePanel() {
   return (
-    <div className="relative hidden overflow-hidden rounded-[28px] bg-obsidian p-10 text-white lg:flex lg:flex-col lg:justify-between">
+    <div className="relative hidden overflow-hidden rounded-[28px] border border-border/40 bg-obsidian p-10 text-obsidian-foreground transition-colors lg:flex lg:flex-col lg:justify-between">
       <Link to="/" className="inline-flex items-center gap-2.5">
-        <span className="h-5 w-5 rotate-45 rounded-[5px] border-2 border-white bg-yellow-brand" />
+        <span className="h-5 w-5 rotate-45 rounded-[5px] border-2 border-obsidian-foreground bg-yellow-brand" />
         <span className="font-display text-base font-extrabold tracking-tight">TEAMUP</span>
       </Link>
 
       <div className="space-y-6">
         <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight">
           <BlurText text="Bangun tim &" />{' '}
-          <span className="text-yellow-brand">menang</span>{' '}
+          <span className="text-amber-400 dark:text-amber-600">menang</span>{' '}
           <BlurText text="hari ini." />
         </h2>
 
         <div className="grid grid-cols-2 gap-3">
           {[0, 1].map((v) => (
-            <div key={v} className="rounded-2xl bg-white/95 p-3">
+            <div key={v} className="rounded-2xl bg-white/95 p-3 shadow-xs dark:bg-zinc-900">
               <CategoryArtwork variant={v} />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="flex items-center gap-3 text-xs font-semibold text-zinc-400">
-        <span className="text-primary">Match</span>
+      <div className="flex items-center gap-3 text-xs font-semibold text-zinc-400 dark:text-zinc-600">
+        <span className="text-primary dark:text-lime-700">Match</span>
         <span>·</span>
         <span>Compete</span>
         <span>·</span>

@@ -48,7 +48,7 @@ export function MobileHeader({ pengguna, onOpenCommand }: MobileHeaderProps) {
 export function MobileBottomNav() {
   return (
     <nav aria-label="Navigasi mobile" className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 pt-1 lg:hidden">
-      <div className="mx-auto grid max-w-md grid-cols-5 items-end rounded-[26px] bg-obsidian px-2 py-2 text-zinc-400 shadow-xl shadow-black/25">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-end rounded-[26px] bg-obsidian px-2 py-2 text-obsidian-foreground/60 shadow-xl shadow-black/25">
         {MENU_MOBILE.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={Boolean(end)} className="relative flex flex-col items-center justify-end pb-0.5 pt-1">
             {({ isActive }) => (
@@ -63,12 +63,12 @@ export function MobileBottomNav() {
                       <Icon className="h-5 w-5" />
                     </motion.span>
                   ) : (
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full text-obsidian-foreground/60 transition-colors hover:text-obsidian-foreground">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                   )}
                 </div>
-                <span className={cn('text-[10px] font-semibold tracking-tight transition-colors', isActive ? 'text-primary' : 'text-zinc-400')}>
+                <span className={cn('text-[10px] font-semibold tracking-tight transition-colors', isActive ? 'text-primary dark:text-lime-700' : 'text-obsidian-foreground/65')}>
                   {label}
                 </span>
               </>

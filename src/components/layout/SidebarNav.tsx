@@ -66,7 +66,7 @@ export function SidebarNav({ pengguna, collapsed, onLogout }: SidebarNavProps) {
                       className="absolute inset-0 rounded-xl bg-primary shadow-xs"
                     />
                   )}
-                  {isActive && !collapsed && <span className="absolute left-0 top-1/2 z-10 h-4 w-1 -translate-y-1/2 rounded-r-full bg-obsidian" />}
+                  {isActive && !collapsed && <span className="absolute left-0 top-1/2 z-10 h-4 w-1 -translate-y-1/2 rounded-r-full bg-zinc-900" />}
                   <Icon className="relative z-10 h-4 w-4 shrink-0" />
                   {!collapsed && <span className="relative z-10 truncate">{label}</span>}
                 </>
