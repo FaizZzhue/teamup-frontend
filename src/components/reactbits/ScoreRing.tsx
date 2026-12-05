@@ -3,12 +3,13 @@ import { cn } from '@/lib/utils';
 interface ScoreRingProps {
   value: number;
   size?: number;
+  strokeColor?: string;
   className?: string;
 }
 
-export function ScoreRing({ value, size = 44, className }: ScoreRingProps) {
+export function ScoreRing({ value, size = 44, strokeColor, className }: ScoreRingProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
-  const stroke = 3.5;
+  const stroke = 4;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (clamped / 100) * circumference;
@@ -25,7 +26,8 @@ export function ScoreRing({ value, size = 44, className }: ScoreRingProps) {
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
-          className="fill-none stroke-primary transition-all duration-500"
+          stroke={strokeColor}
+          className={cn('fill-none transition-all duration-500', !strokeColor && 'stroke-primary')}
         />
       </svg>
       <span className="absolute text-[11px] font-bold tabular-nums text-foreground">{clamped}%</span>

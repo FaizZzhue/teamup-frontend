@@ -6,7 +6,7 @@ interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
   spotlightColor?: string;
 }
 
-export function SpotlightCard({ children, className, spotlightColor = 'rgba(249, 115, 22, 0.14)', ...props }: SpotlightCardProps) {
+export function SpotlightCard({ children, className, spotlightColor = 'rgba(212, 245, 107, 0.16)', ...props }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);

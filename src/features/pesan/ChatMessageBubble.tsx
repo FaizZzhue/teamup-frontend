@@ -31,7 +31,7 @@ export function ChatMessageBubble({ msg, jenisObrolan, idPenggunaAktif }: ChatMe
           className={cn(
             'rounded-2xl px-3.5 py-2.5 text-sm shadow-xs',
             adalahMilikSaya
-              ? 'rounded-br-sm bg-gradient-to-br from-orange-500 to-orange-600 text-white'
+              ? 'rounded-br-sm bg-obsidian text-white dark:bg-primary dark:text-primary-foreground'
               : 'rounded-bl-sm border border-border bg-muted/70 text-foreground',
           )}
         >

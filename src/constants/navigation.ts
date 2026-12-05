@@ -1,4 +1,4 @@
-import { Bell, Briefcase, Compass, HeartHandshake, LayoutDashboard, MessageSquare, Trophy, UserCircle, Users } from 'lucide-react';
+import { Briefcase, Compass, HeartHandshake, LayoutDashboard, MessageSquare, Trophy, UserCircle, Users } from 'lucide-react';
 import type { TingkatKomitmen } from '@/types/rekrutmen';
 import type { StatusTugas } from '@/types/tim';
 import type { NavItem } from '@/types/ui';
@@ -11,7 +11,6 @@ export const MENU_UTAMA: readonly NavItem[] = [
   { to: '/kecocokan', label: 'Kecocokan', icon: HeartHandshake },
   { to: '/tim', label: 'Tim', icon: Users },
   { to: '/pesan', label: 'Pesan', icon: MessageSquare },
-  { to: '/notifikasi', label: 'Notifikasi', icon: Bell },
   { to: '/profil', label: 'Profil', icon: UserCircle },
 ] as const;
 
@@ -34,3 +33,5 @@ export const OPSI_STATUS_TUGAS: ReadonlyArray<{ value: StatusTugas; label: strin
 export const LABEL_STATUS_TUGAS: Record<StatusTugas, string> = { belum: 'Belum', dikerjakan: 'Dikerjakan', selesai: 'Selesai' };
 
 export const KATEGORI_KOMPETISI_UMUM = ['Hackathon', 'Pengembangan Web', 'AI & Sains Data', 'UI/UX', 'Rencana Bisnis'] as const;
+
+export const HARI_SINGKAT = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as const;
