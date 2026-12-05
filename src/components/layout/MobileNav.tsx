@@ -1,31 +1,44 @@
-import { Bell, UserCircle } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Bell, Search, UserCircle } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { MENU_MOBILE } from '@/constants/navigation';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
 
-export function MobileHeader({ pengguna }: { pengguna: Pengguna | null }) {
+interface MobileHeaderProps {
+  pengguna: Pengguna | null;
+  onOpenCommand: () => void;
+}
+
+export function MobileHeader({ pengguna, onOpenCommand }: MobileHeaderProps) {
+  const { pathname } = useLocation();
+  const diNotifikasi = pathname.startsWith('/notifikasi');
+  const diProfil = pathname.startsWith('/profil');
+
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-card/90 px-4 backdrop-blur-md lg:hidden">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur-md lg:hidden">
       <Link to="/" className="flex items-center gap-2 font-display font-extrabold">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 text-xs text-white shadow-xs">TU</span>
+        <span className="h-5 w-5 rotate-45 rounded-[4px] border-2 border-foreground bg-yellow-brand" />
         <span>TEAMUP</span>
       </Link>
       <div className="flex items-center gap-1.5">
+        <Button type="button" variant="ghost" size="icon" aria-label="Cari" className="h-8 w-8 rounded-full" onClick={onOpenCommand}>
+          <Search className="h-4 w-4" />
+        </Button>
         <ThemeToggle compact className="h-8 w-8" />
         {pengguna ? (
           <>
-            <Button asChild variant="ghost" size="icon" aria-label="Notifikasi" className="h-8 w-8">
+            <Button asChild variant="ghost" size="icon" aria-label="Notifikasi" className={cn('h-8 w-8 rounded-full', diNotifikasi ? 'bg-primary text-primary-foreground' : '')}>
               <Link to="/notifikasi"><Bell className="h-4 w-4" /></Link>
             </Button>
-            <Button asChild variant="ghost" size="icon" aria-label="Profil" className="h-8 w-8">
+            <Button asChild variant="ghost" size="icon" aria-label="Profil" className={cn('h-8 w-8 rounded-full', diProfil ? 'bg-primary text-primary-foreground' : '')}>
               <Link to="/profil"><UserCircle className="h-4 w-4" /></Link>
             </Button>
           </>
         ) : (
-          <Button asChild size="sm"><Link to="/login">Masuk</Link></Button>
+          <Button asChild variant="dark" size="sm"><Link to="/login">Masuk</Link></Button>
         )}
       </div>
     </header>
@@ -34,19 +47,32 @@ export function MobileHeader({ pengguna }: { pengguna: Pengguna | null }) {
 
 export function MobileBottomNav() {
   return (
-    <nav aria-label="Navigasi mobile" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/90 backdrop-blur-md lg:hidden">
-      <div className="grid grid-cols-5">
+    <nav aria-label="Navigasi mobile" className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 pt-1 lg:hidden">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-end rounded-[26px] bg-obsidian px-2 py-2 text-zinc-400 shadow-xl shadow-black/25">
         {MENU_MOBILE.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={Boolean(end)}
-            className={({ isActive }) =>
-              cn('flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition-colors', isActive ? 'text-primary font-semibold' : 'text-muted-foreground')
-            }
-          >
-            <Icon className="h-4 w-4" />
-            <span>{label}</span>
+          <NavLink key={to} to={to} end={Boolean(end)} className="relative flex flex-col items-center justify-end pb-0.5 pt-1">
+            {({ isActive }) => (
+              <>
+                <div className="relative flex h-9 items-center justify-center">
+                  {isActive ? (
+                    <motion.span
+                      layoutId="mobile-notched-fab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                      className="flex h-12 w-12 -translate-y-4 items-center justify-center rounded-full bg-primary text-primary-foreground ring-[6px] ring-background shadow-md"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </motion.span>
+                  ) : (
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 transition-colors hover:text-white">
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                  )}
+                </div>
+                <span className={cn('text-[10px] font-semibold tracking-tight transition-colors', isActive ? 'text-primary' : 'text-zinc-400')}>
+                  {label}
+                </span>
+              </>
+            )}
           </NavLink>
         ))}
       </div>
