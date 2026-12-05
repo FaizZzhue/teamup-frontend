@@ -1,4 +1,4 @@
-import { Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
+import { Bell, Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -59,6 +59,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               <span>{label}</span>
             </button>
           ))}
+          {pengguna && (!q || 'notifikasi'.includes(q)) && (
+            <button type="button" onClick={() => go('/notifikasi')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted cursor-pointer">
+              <Bell className="h-4 w-4 text-muted-foreground" />
+              <span>Notifikasi</span>
+            </button>
+          )}
           {pengguna?.peran === 'admin' && (!q || 'admin'.includes(q)) && (
             <button type="button" onClick={() => go('/admin')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted cursor-pointer">
               <ShieldCheck className="h-4 w-4 text-primary" />

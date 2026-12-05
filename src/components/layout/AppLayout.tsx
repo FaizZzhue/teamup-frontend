@@ -21,19 +21,21 @@ export function AppLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-[1440px]">
-        <SidebarNav pengguna={pengguna} collapsed={collapsed} onToggleCollapse={toggle} onLogout={handleLogout} />
-        <div className="flex min-w-0 flex-1 flex-col">
+    <div className="min-h-screen bg-canvas text-foreground lg:h-screen lg:overflow-hidden lg:p-5">
+      <div className="mx-auto flex min-h-screen max-w-[1440px] gap-5 lg:h-full lg:min-h-0">
+        <SidebarNav pengguna={pengguna} collapsed={collapsed} onLogout={handleLogout} />
+
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background shadow-sm lg:h-full lg:rounded-[28px] lg:border lg:border-border/80">
           <TopBar pengguna={pengguna} sidebarCollapsed={collapsed} onToggleSidebar={toggle} onOpenCommand={() => setCommandOpen(true)} />
-          <MobileHeader pengguna={pengguna} />
-          <main className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-7 lg:py-6 lg:pb-10">
+          <MobileHeader pengguna={pengguna} onOpenCommand={() => setCommandOpen(true)} />
+          <main className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:overflow-y-auto lg:px-7 lg:py-6 lg:pb-8">
             <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
               <Outlet />
             </motion.div>
           </main>
         </div>
       </div>
+
       <MobileBottomNav />
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
     </div>
