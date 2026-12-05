@@ -39,7 +39,7 @@ export function ProfilePortfolioSection({ items, values, saving, onTambah, onHap
                   {item.deskripsi && <p className="text-xs text-muted-foreground">{item.deskripsi}</p>}
                 </div>
                 <div className="mt-3 flex items-center justify-between">
-                  <a href={item.tautan} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+                  <a href={item.tautan} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-brand-ink hover:underline">
                     Buka Tautan <ExternalLink className="h-3 w-3" />
                   </a>
                   {item._id && (

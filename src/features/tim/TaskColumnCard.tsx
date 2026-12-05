@@ -46,7 +46,7 @@ export function TaskColumnCard({ status, label, daftar, updatingId, onStatusChan
                     <span>PIC: <strong className="text-foreground">{pic?.namaLengkap ?? 'Belum ditugaskan'}</strong></span>
                     {item.tenggat && (
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3 text-primary" />
+                        <Calendar className="h-3 w-3 text-brand-ink" />
                         {formatTanggal(item.tenggat)}
                       </span>
                     )}

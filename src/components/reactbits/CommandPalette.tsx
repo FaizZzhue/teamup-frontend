@@ -67,13 +67,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           )}
           {pengguna?.peran === 'admin' && (!q || 'admin'.includes(q)) && (
             <button type="button" onClick={() => go('/admin')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted cursor-pointer">
-              <ShieldCheck className="h-4 w-4 text-primary" />
+              <ShieldCheck className="h-4 w-4 text-brand-ink" />
               <span>Panel Admin</span>
             </button>
           )}
           <div className="my-1 border-t border-border" />
           {pengguna && (
-            <button type="button" onClick={() => go('/rekrutmen?buat=1')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary cursor-pointer">
+            <button type="button" onClick={() => go('/rekrutmen?buat=1')} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-brand-ink transition-colors hover:bg-secondary cursor-pointer">
               <Plus className="h-4 w-4" />
               <span>Buat Rekrutmen Baru</span>
             </button>

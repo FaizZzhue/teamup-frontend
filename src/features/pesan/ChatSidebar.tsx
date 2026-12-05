@@ -36,7 +36,7 @@ export function ChatSidebar({ loading, targetTim, targetUser, targetAktifId, onP
           <>
             <div className="space-y-1">
               <p className="flex items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <Users className="h-3 w-3 text-primary" />
+                <Users className="h-3 w-3 text-brand-ink" />
                 Tim ({timList.length})
               </p>
               {timList.map((item) => (
@@ -46,7 +46,7 @@ export function ChatSidebar({ loading, targetTim, targetUser, targetAktifId, onP
                   onClick={() => onPilih(item)}
                   className={cn('flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors cursor-pointer', targetAktifId === item.id ? 'bg-secondary font-semibold text-secondary-foreground' : 'hover:bg-muted')}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-[11px] font-bold text-primary">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-[11px] font-bold text-brand-ink">
                     {ambilInisial(item.label)}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -56,7 +56,7 @@ export function ChatSidebar({ loading, targetTim, targetUser, targetAktifId, onP
 
             <div className="space-y-1">
               <p className="flex items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <MessageSquare className="h-3 w-3 text-primary" />
+                <MessageSquare className="h-3 w-3 text-brand-ink" />
                 Langsung ({userList.length})
               </p>
               {userList.map((item) => (

@@ -31,7 +31,7 @@ export function CompetitionDetailCard({ kompetisi, bisaSimpan, adalahAdmin, onTo
           <div className="flex flex-wrap gap-2">
             {bisaSimpan && (
               <Button variant="outline" size="sm" onClick={onToggleSimpan}>
-                <Bookmark className={kompetisi.sudahDisimpan ? 'h-4 w-4 fill-primary text-primary' : 'h-4 w-4'} />
+                <Bookmark className={kompetisi.sudahDisimpan ? 'h-4 w-4 fill-brand-ink text-brand-ink' : 'h-4 w-4'} />
                 {kompetisi.sudahDisimpan ? 'Tersimpan' : 'Simpan'} ({kompetisi.jumlahSimpan ?? 0})
               </Button>
             )}
@@ -48,21 +48,21 @@ export function CompetitionDetailCard({ kompetisi, bisaSimpan, adalahAdmin, onTo
       <CardContent className="space-y-5">
         <div className="grid gap-3 rounded-lg bg-muted/50 p-4 text-sm sm:grid-cols-3">
           <div className="flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-primary" />
+            <Trophy className="h-4 w-4 text-brand-ink" />
             <div>
               <p className="text-xs text-muted-foreground">Total Hadiah</p>
               <p className="font-semibold">{kompetisi.totalHadiah || '-'}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-primary" />
+            <Calendar className="h-4 w-4 text-brand-ink" />
             <div>
               <p className="text-xs text-muted-foreground">Batas Pendaftaran</p>
               <p className="font-semibold">{formatTanggal(kompetisi.batasPendaftaran)} ({hitungSisaHari(kompetisi.batasPendaftaran)})</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-primary" />
+            <Users className="h-4 w-4 text-brand-ink" />
             <div>
               <p className="text-xs text-muted-foreground">Ukuran Tim</p>
               <p className="font-semibold">{kompetisi.ukuranTim.minimal}–{kompetisi.ukuranTim.maksimal} mahasiswa</p>

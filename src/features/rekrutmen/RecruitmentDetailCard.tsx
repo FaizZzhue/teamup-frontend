@@ -32,13 +32,13 @@ export function RecruitmentDetailCard({ rekrutmen, bisaMelamar, sudahMelamar, on
               Ketua: <strong className="text-foreground">{ketua?.namaLengkap ?? 'Mahasiswa'}</strong>
               {tim && (
                 <>
-                  {' '}• Tim: <Link to={`/tim/${tim._id}`} className="font-medium text-primary hover:underline">{tim.nama}</Link>
+                  {' '}• Tim: <Link to={`/tim/${tim._id}`} className="font-medium text-brand-ink hover:underline">{tim.nama}</Link>
                 </>
               )}
             </p>
             {kompetisi && (
               <p className="text-sm">
-                Kompetisi: <Link to={`/kompetisi/${kompetisi._id}`} className="font-medium text-primary hover:underline">{kompetisi.nama}</Link>
+                Kompetisi: <Link to={`/kompetisi/${kompetisi._id}`} className="font-medium text-brand-ink hover:underline">{kompetisi.nama}</Link>
               </p>
             )}
           </div>
@@ -60,7 +60,7 @@ export function RecruitmentDetailCard({ rekrutmen, bisaMelamar, sudahMelamar, on
 
         <div className="space-y-2">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold">
-            <Users className="h-4 w-4 text-primary" />
+            <Users className="h-4 w-4 text-brand-ink" />
             Kebutuhan Peran &amp; Kuota
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">

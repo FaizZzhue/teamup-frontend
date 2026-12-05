@@ -21,7 +21,7 @@ export function TeamRosterCard({ tim, anggotaAktif }: TeamRosterCardProps) {
           <div className="space-y-1.5">
             <CardTitle className="text-2xl">{tim.nama}</CardTitle>
             {kompetisi && (
-              <p className="flex items-center gap-1.5 text-sm font-medium text-primary">
+              <p className="flex items-center gap-1.5 text-sm font-medium text-brand-ink">
                 <Trophy className="h-4 w-4" />
                 <Link to={`/kompetisi/${kompetisi._id}`} className="hover:underline">{kompetisi.nama}</Link>
               </p>
@@ -35,7 +35,7 @@ export function TeamRosterCard({ tim, anggotaAktif }: TeamRosterCardProps) {
         {tim.deskripsi && <p className="text-sm text-muted-foreground">{tim.deskripsi}</p>}
         <div>
           <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
-            <Users className="h-4 w-4 text-primary" />
+            <Users className="h-4 w-4 text-brand-ink" />
             Roster Anggota
           </h2>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

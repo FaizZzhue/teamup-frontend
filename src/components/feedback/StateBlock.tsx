@@ -46,7 +46,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 export function EmptyState({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-primary">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-brand-ink">
         <Inbox className="h-5 w-5" />
       </div>
       <p className="font-display text-base font-bold text-foreground">{title}</p>

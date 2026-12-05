@@ -71,7 +71,7 @@ export function RegisterForm({ onSubmit }: { onSubmit: (payload: PayloadDaftar) 
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          Sudah punya akun? <Link to="/login" className="font-semibold text-primary hover:underline">Masuk</Link>
+          Sudah punya akun? <Link to="/login" className="font-semibold text-brand-ink hover:underline">Masuk</Link>
         </p>
       </form>
     </div>

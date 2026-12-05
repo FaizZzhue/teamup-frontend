@@ -46,7 +46,7 @@ export function ApplicantList({ pelamar, adalahKetua, sedangProsesId, onProses }
                       href={item.tautanPortofolio}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-brand-ink hover:underline"
                     >
                       Portofolio <ExternalLink className="h-3 w-3" />
                     </a>

@@ -31,7 +31,7 @@ export function ChatMessageBubble({ msg, jenisObrolan, idPenggunaAktif }: ChatMe
           className={cn(
             'rounded-2xl px-3.5 py-2.5 text-sm shadow-xs',
             adalahMilikSaya
-              ? 'rounded-br-sm bg-obsidian text-white dark:bg-primary dark:text-primary-foreground'
+              ? 'rounded-br-sm bg-obsidian text-obsidian-foreground'
               : 'rounded-bl-sm border border-border bg-muted/70 text-foreground',
           )}
         >
@@ -41,12 +41,12 @@ export function ChatMessageBubble({ msg, jenisObrolan, idPenggunaAktif }: ChatMe
           <span className="tabular-nums">{formatWaktuSingkat(msg.createdAt)}</span>
           {adalahMilikSaya && jenisObrolan === 'pribadi' && (
             <span className="inline-flex items-center gap-0.5" title={msg.sudahDibaca ? 'Sudah dibaca penerima' : 'Terkirim'}>
-              {msg.sudahDibaca ? <><CheckCheck className="h-3.5 w-3.5 text-primary" /><span>Dibaca</span></> : <><Check className="h-3.5 w-3.5" /><span>Terkirim</span></>}
+              {msg.sudahDibaca ? <><CheckCheck className="h-3.5 w-3.5 text-brand-ink" /><span>Dibaca</span></> : <><Check className="h-3.5 w-3.5" /><span>Terkirim</span></>}
             </span>
           )}
           {jenisObrolan === 'tim' && (
             <span className="inline-flex items-center gap-0.5" title="Jumlah anggota selain pengirim yang telah membaca">
-              <CheckCheck className={cn('h-3.5 w-3.5', jumlahPembacaLain > 0 ? 'text-primary' : 'text-muted-foreground')} />
+              <CheckCheck className={cn('h-3.5 w-3.5', jumlahPembacaLain > 0 ? 'text-brand-ink' : 'text-muted-foreground')} />
               <span>Dibaca {msg.dibacaOleh.length}</span>
             </span>
           )}

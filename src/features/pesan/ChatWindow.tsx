@@ -29,7 +29,7 @@ export function ChatWindow({ percakapan, idPenggunaAktif, onRefresh, onKirim }: 
     <div className="flex h-[580px] flex-col">
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-xs font-bold text-primary">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-xs font-bold text-brand-ink">
             {ambilInisial(namaTarget)}
           </div>
           <div>

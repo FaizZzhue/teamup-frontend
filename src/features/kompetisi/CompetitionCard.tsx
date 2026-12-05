@@ -32,13 +32,13 @@ export function CompetitionCard({ kompetisi, bisaSimpan, sedangToggleSimpan, onT
               aria-label={kompetisi.sudahDisimpan ? 'Hapus simpanan' : 'Simpan'}
               onClick={() => onToggleSimpan(kompetisi._id)}
             >
-              <Bookmark className={kompetisi.sudahDisimpan ? 'h-4 w-4 fill-primary text-primary' : 'h-4 w-4 text-muted-foreground'} />
+              <Bookmark className={kompetisi.sudahDisimpan ? 'h-4 w-4 fill-brand-ink text-brand-ink' : 'h-4 w-4 text-muted-foreground'} />
             </Button>
           )}
         </div>
 
         <div>
-          <Link to={`/kompetisi/${kompetisi._id}`} className="font-display line-clamp-2 text-base font-bold tracking-tight transition-colors hover:text-primary">
+          <Link to={`/kompetisi/${kompetisi._id}`} className="font-display line-clamp-2 text-base font-bold tracking-tight transition-colors hover:text-brand-ink">
             {kompetisi.nama}
           </Link>
           <p className="mt-0.5 text-xs text-muted-foreground">{kompetisi.penyelenggara}</p>
@@ -46,7 +46,7 @@ export function CompetitionCard({ kompetisi, bisaSimpan, sedangToggleSimpan, onT
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1 font-medium text-foreground">
-            <Trophy className="h-3.5 w-3.5 text-primary" />
+            <Trophy className="h-3.5 w-3.5 text-brand-ink" />
             {kompetisi.totalHadiah || '-'}
           </span>
           <span className="inline-flex items-center gap-1 tabular-nums">
@@ -62,7 +62,7 @@ export function CompetitionCard({ kompetisi, bisaSimpan, sedangToggleSimpan, onT
 
       <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3">
         <span className="text-[11px] tabular-nums text-muted-foreground">{kompetisi.jumlahSimpan ?? 0} simpan</span>
-        <Link to={`/kompetisi/${kompetisi._id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+        <Link to={`/kompetisi/${kompetisi._id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink hover:underline">
           Detail <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>

@@ -23,10 +23,10 @@ export function RecruitmentCard({ rekrutmen }: { rekrutmen: Rekrutmen }) {
         </div>
 
         <div>
-          <Link to={`/rekrutmen/${rekrutmen._id}`} className="font-display line-clamp-2 text-base font-bold tracking-tight transition-colors hover:text-primary">
+          <Link to={`/rekrutmen/${rekrutmen._id}`} className="font-display line-clamp-2 text-base font-bold tracking-tight transition-colors hover:text-brand-ink">
             {rekrutmen.judul}
           </Link>
-          {kompetisi && <p className="mt-0.5 truncate text-xs font-medium text-primary">{kompetisi.nama}</p>}
+          {kompetisi && <p className="mt-0.5 truncate text-xs font-medium text-brand-ink">{kompetisi.nama}</p>}
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -47,7 +47,7 @@ export function RecruitmentCard({ rekrutmen }: { rekrutmen: Rekrutmen }) {
           <Users className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate font-medium text-foreground">{ketua?.namaLengkap ?? 'Mahasiswa'}</span>
         </span>
-        <Link to={`/rekrutmen/${rekrutmen._id}`} className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline">
+        <Link to={`/rekrutmen/${rekrutmen._id}`} className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-ink hover:underline">
           Lamar <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>

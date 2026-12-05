@@ -20,7 +20,7 @@ export function TalentCard({ kandidat, onUndang, onDukung, sedangDukung }: Talen
       <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-primary">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-brand-ink">
               {ambilInisial(kandidat.namaLengkap)}
               {kandidat.tersedia && <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-card" />}
             </div>
@@ -35,7 +35,7 @@ export function TalentCard({ kandidat, onUndang, onDukung, sedangDukung }: Talen
         <div className="flex flex-wrap items-center gap-1.5">
           {kandidat.spesialisasi && <Badge variant="accent">{kandidat.spesialisasi}</Badge>}
           <span className="ml-auto inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground">
-            <Award className="h-3.5 w-3.5 text-primary" />
+            <Award className="h-3.5 w-3.5 text-brand-ink" />
             {kandidat.jumlahDukungan}
           </span>
         </div>

@@ -37,7 +37,7 @@ export function LoginForm({ onSubmit }: { onSubmit: (payload: PayloadMasuk) => P
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          Belum punya akun? <Link to="/register" className="font-semibold text-primary hover:underline">Daftar</Link>
+          Belum punya akun? <Link to="/register" className="font-semibold text-brand-ink hover:underline">Daftar</Link>
         </p>
       </form>
     </div>

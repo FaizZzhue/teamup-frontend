@@ -24,11 +24,11 @@ export function TeamCard({ tim, idPenggunaAktif }: TeamCardProps) {
       <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <Link to={`/tim/${tim._id}`} className="font-display text-lg font-bold tracking-tight transition-colors hover:text-primary">
+            <Link to={`/tim/${tim._id}`} className="font-display text-lg font-bold tracking-tight transition-colors hover:text-brand-ink">
               {tim.nama}
             </Link>
             {kompetisi && (
-              <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-primary">
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-brand-ink">
                 <Trophy className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{kompetisi.nama}</span>
               </p>
@@ -53,7 +53,7 @@ export function TeamCard({ tim, idPenggunaAktif }: TeamCardProps) {
           {anggotaAktif.slice(0, 4).map((a) => {
             const user = typeof a.pengguna === 'object' ? a.pengguna : null;
             return (
-              <span key={a._id} title={user?.namaLengkap ?? a.peran} className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-primary ring-2 ring-card">
+              <span key={a._id} title={user?.namaLengkap ?? a.peran} className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-brand-ink ring-2 ring-card">
                 {ambilInisial(user?.namaLengkap)}
               </span>
             );
