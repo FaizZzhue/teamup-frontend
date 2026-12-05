@@ -17,23 +17,22 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-background lg:grid-cols-2">
-      <AuthShowcasePanel />
+    <div className="min-h-screen bg-canvas p-3 lg:p-5">
+      <div className="mx-auto grid min-h-[calc(100vh-2.5rem)] max-w-[1280px] gap-5 lg:grid-cols-2">
+        <AuthShowcasePanel />
 
-      <div className="relative flex flex-col items-center justify-center px-4 py-10 sm:px-8">
-        <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
-          <ThemeToggle compact />
-        </div>
-
-        <Link to="/" className="mb-6 flex items-center gap-2.5 lg:hidden">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 font-display text-base font-extrabold text-white shadow-sm">TU</div>
-          <div>
-            <h1 className="font-display text-lg font-extrabold tracking-tight">TEAMUP</h1>
-            <p className="text-xs text-muted-foreground">Campus Talent Matching</p>
+        <div className="relative flex flex-col items-center justify-center rounded-[28px] border border-border bg-card px-6 py-10 shadow-sm">
+          <div className="absolute right-5 top-5">
+            <ThemeToggle />
           </div>
-        </Link>
 
-        <RegisterForm onSubmit={handleRegister} />
+          <Link to="/" className="mb-6 flex items-center gap-2 lg:hidden">
+            <span className="h-5 w-5 rotate-45 rounded-[4px] border-2 border-foreground bg-yellow-brand" />
+            <span className="font-display text-lg font-extrabold tracking-tight">TEAMUP</span>
+          </Link>
+
+          <RegisterForm onSubmit={handleRegister} />
+        </div>
       </div>
     </div>
   );

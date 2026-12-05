@@ -1,32 +1,38 @@
 import { Link } from 'react-router-dom';
 import { BlurText } from '@/components/reactbits/BlurText';
+import { CategoryArtwork } from '@/features/dashboard/CategoryArtwork';
 
 export function AuthShowcasePanel() {
   return (
-    <div className="relative hidden overflow-hidden bg-zinc-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]" />
-
-      <Link to="/" className="relative z-10 inline-flex items-center gap-2.5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-display text-xs font-extrabold text-white">TU</span>
+    <div className="relative hidden overflow-hidden rounded-[28px] bg-obsidian p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <Link to="/" className="inline-flex items-center gap-2.5">
+        <span className="h-5 w-5 rotate-45 rounded-[5px] border-2 border-white bg-yellow-brand" />
         <span className="font-display text-base font-extrabold tracking-tight">TEAMUP</span>
       </Link>
 
-      <div className="relative z-10 max-w-md space-y-5">
+      <div className="space-y-6">
         <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-tight">
-          <BlurText text="Build winning campus teams." />
+          <BlurText text="Bangun tim &" />{' '}
+          <span className="text-yellow-brand">menang</span>{' '}
+          <BlurText text="hari ini." />
         </h2>
-        <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-zinc-400">
-          <span className="text-orange-400">Match</span>
-          <span>/</span>
-          <span>Compete</span>
-          <span>/</span>
-          <span>Ship</span>
+
+        <div className="grid grid-cols-2 gap-3">
+          {[0, 1].map((v) => (
+            <div key={v} className="rounded-2xl bg-white/95 p-3">
+              <CategoryArtwork variant={v} />
+            </div>
+          ))}
         </div>
       </div>
 
-      <span className="relative z-10 text-xs text-zinc-600">TEAMUP Platform</span>
+      <div className="flex items-center gap-3 text-xs font-semibold text-zinc-400">
+        <span className="text-primary">Match</span>
+        <span>·</span>
+        <span>Compete</span>
+        <span>·</span>
+        <span>Ship</span>
+      </div>
     </div>
   );
 }
