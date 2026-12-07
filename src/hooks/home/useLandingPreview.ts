@@ -10,9 +10,9 @@ export function useLandingPreview() {
         kompetisiService.ambilSemua({ status: 'aktif', batas: 3 }),
         rekrutmenService.ambilSemua({ status: 'terbuka', batas: 3 }),
       ]);
-      return { kompetisi: compRes.data, rekrutmen: recRes.data };
+      return { kompetisi: compRes.data, rekrutmen: recRes.data, totalKompetisi: compRes.total, totalRekrutmen: recRes.total };
     },
-    { kompetisi: [], rekrutmen: [] },
+    { kompetisi: [], rekrutmen: [], totalKompetisi: 0, totalRekrutmen: 0 },
     'landing-preview',
   );
 }

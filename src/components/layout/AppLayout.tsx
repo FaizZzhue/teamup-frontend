@@ -27,7 +27,7 @@ export function AppLayout() {
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background shadow-sm lg:h-full lg:rounded-[28px] lg:border lg:border-border/80">
           <TopBar pengguna={pengguna} sidebarCollapsed={collapsed} onToggleSidebar={toggle} onOpenCommand={() => setCommandOpen(true)} />
-          <MobileHeader pengguna={pengguna} onOpenCommand={() => setCommandOpen(true)} />
+          <MobileHeader pengguna={pengguna} onOpenCommand={() => setCommandOpen(true)} onLogout={handleLogout} />
           <main className="flex-1 px-4 py-6 pb-24 sm:px-6 lg:overflow-y-auto lg:px-7 lg:py-6 lg:pb-8">
             <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
               <Outlet />

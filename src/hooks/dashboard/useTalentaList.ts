@@ -36,8 +36,8 @@ export function useTalentaList(idPengguna?: string) {
     async () => {
       const [timRes, recRes] = await Promise.all([timService.ambilTimSaya(), rekrutmenService.ambilSemua({ status: 'terbuka', batas: 50 })]);
       return {
-        timKetua: timRes.data.filter((t) => (typeof t.ketua === 'object' ? t.ketua._id : t.ketua) === idPengguna),
-        rekrutmenKetua: recRes.data.filter((r) => (typeof r.ketua === 'object' ? r.ketua._id : r.ketua) === idPengguna),
+        timKetua: timRes.data.filter((t) => (t.ketua && typeof t.ketua === 'object' ? t.ketua._id : t.ketua) === idPengguna),
+        rekrutmenKetua: recRes.data.filter((r) => (r.ketua && typeof r.ketua === 'object' ? r.ketua._id : r.ketua) === idPengguna),
       };
     },
     { timKetua: [], rekrutmenKetua: [] },

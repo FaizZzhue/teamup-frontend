@@ -63,15 +63,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (payload: PayloadMasuk) => {
     const res = await authService.login(payload);
     setAuthToken(res.data.token);
-    const profilRes = await authService.me();
-    setPengguna(profilRes.data);
+    try {
+      const profilRes = await authService.me();
+      setPengguna(profilRes.data);
+    } catch (err) {
+      clearAuthToken();
+      throw err;
+    }
   }, []);
 
   const register = useCallback(async (payload: PayloadDaftar) => {
     const res = await authService.register(payload);
     setAuthToken(res.data.token);
-    const profilRes = await authService.me();
-    setPengguna(profilRes.data);
+    try {
+      const profilRes = await authService.me();
+      setPengguna(profilRes.data);
+    } catch (err) {
+      clearAuthToken();
+      throw err;
+    }
   }, []);
 
   return (

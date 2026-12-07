@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
+import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
 import { AuthProvider } from '@/contexts/AuthProvider';
@@ -29,35 +30,37 @@ function ThemedToaster() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AuthProvider>
-          <ThemedToaster />
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+    <ErrorBoundary>
+      <ThemeProvider>
+        <BrowserRouter>
+          <AuthProvider>
+            <ThemedToaster />
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
 
-            <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-              <Route path="dashboard" element={<DashboardPage />} />
-              <Route path="kompetisi" element={<KompetisiPage />} />
-              <Route path="kompetisi/:id" element={<KompetisiDetailPage />} />
-              <Route path="rekrutmen" element={<RekrutmenPage />} />
-              <Route path="rekrutmen/:id" element={<RekrutmenDetailPage />} />
-              <Route path="talenta" element={<TalentaPage />} />
-              <Route path="kecocokan" element={<KecocokanPage />} />
-              <Route path="tim" element={<TimPage />} />
-              <Route path="tim/:id" element={<TimDetailPage />} />
-              <Route path="pesan" element={<PesanPage />} />
-              <Route path="notifikasi" element={<NotifikasiPage />} />
-              <Route path="profil" element={<ProfilPage />} />
-              <Route path="admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminPage /></ProtectedRoute>} />
-            </Route>
+              <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+                <Route path="dashboard" element={<DashboardPage />} />
+                <Route path="kompetisi" element={<KompetisiPage />} />
+                <Route path="kompetisi/:id" element={<KompetisiDetailPage />} />
+                <Route path="rekrutmen" element={<RekrutmenPage />} />
+                <Route path="rekrutmen/:id" element={<RekrutmenDetailPage />} />
+                <Route path="talenta" element={<TalentaPage />} />
+                <Route path="kecocokan" element={<KecocokanPage />} />
+                <Route path="tim" element={<TimPage />} />
+                <Route path="tim/:id" element={<TimDetailPage />} />
+                <Route path="pesan" element={<PesanPage />} />
+                <Route path="notifikasi" element={<NotifikasiPage />} />
+                <Route path="profil" element={<ProfilPage />} />
+                <Route path="admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminPage /></ProtectedRoute>} />
+              </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </AuthProvider>
-      </BrowserRouter>
-    </ThemeProvider>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </AuthProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }

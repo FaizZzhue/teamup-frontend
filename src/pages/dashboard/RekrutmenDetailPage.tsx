@@ -20,9 +20,9 @@ export function RekrutmenDetailPage() {
   if (detail.error || !detail.data) return <ErrorState message={detail.error || 'Rekrutmen tidak ditemukan.'} onRetry={detail.reload} />;
 
   const rekrutmen = detail.data;
-  const idKetua = typeof rekrutmen.ketua === 'object' ? rekrutmen.ketua._id : rekrutmen.ketua;
+  const idKetua = rekrutmen.ketua && typeof rekrutmen.ketua === 'object' ? rekrutmen.ketua._id : rekrutmen.ketua;
   const adalahKetua = Boolean(pengguna && pengguna._id === idKetua);
-  const sudahMelamar = Boolean(pengguna && rekrutmen.pelamar.some((p) => (typeof p.pengguna === 'object' ? p.pengguna._id : p.pengguna) === pengguna._id));
+  const sudahMelamar = Boolean(pengguna && rekrutmen.pelamar.some((p) => (p.pengguna && typeof p.pengguna === 'object' ? p.pengguna._id : p.pengguna) === pengguna._id));
   const bisaMelamar = Boolean(pengguna && !adalahKetua && rekrutmen.status === 'terbuka' && rekrutmen.peranDibutuhkan.some((r) => r.terisi < r.kuota));
 
   return (

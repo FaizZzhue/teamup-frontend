@@ -57,12 +57,19 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  const combinedSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal;
+  let timedOut = false;
+  const onExternalAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+  const timeoutId = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
 
   try {
-    const response = await fetch(buildUrl(path, query), { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: combinedSignal });
+    const response = await fetch(buildUrl(path, query), { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: controller.signal });
 
     if (response.status === 204) {
       return undefined as T;
@@ -90,11 +97,13 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   } catch (err) {
     if (err instanceof ApiError) throw err;
     if (err instanceof DOMException && err.name === 'AbortError') {
+      if (!timedOut && signal?.aborted) throw err;
       throw new ApiError(408, 'Permintaan melebihi batas waktu. Periksa koneksi ke server backend.');
     }
     throw new ApiError(0, 'Tidak dapat terhubung ke server TEAMUP. Pastikan backend berjalan di ' + API_BASE_URL);
   } finally {
     window.clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onExternalAbort);
   }
 }
 

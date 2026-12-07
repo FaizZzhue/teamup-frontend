@@ -1,4 +1,5 @@
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { LoadingState } from '@/components/feedback/StateBlock';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { AuthShowcasePanel } from '@/features/auth/AuthShowcasePanel';
 import { LoginForm } from '@/features/auth/LoginForm';
@@ -6,11 +7,12 @@ import { useAuth } from '@/hooks/useAuth';
 import type { PayloadMasuk } from '@/types/auth';
 
 export function LoginPage() {
-  const { pengguna, login } = useAuth();
+  const { pengguna, memuatSesi, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = (location.state as { from?: string } | null)?.from || '/dashboard';
 
+  if (memuatSesi) return <div className="mx-auto max-w-md p-8"><LoadingState label="Memverifikasi sesi..." /></div>;
   if (pengguna) return <Navigate to={redirectTo} replace />;
 
   async function handleLogin(payload: PayloadMasuk) {

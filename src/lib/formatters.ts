@@ -25,6 +25,7 @@ export function hitungSisaHari(isoString?: string | null): string {
 export function ambilInisial(nama?: string): string {
   if (!nama) return 'TU';
   const bagian = nama.trim().split(/\s+/).filter(Boolean);
+  if (bagian.length === 0) return 'TU';
   if (bagian.length === 1) return bagian[0].slice(0, 2).toUpperCase();
   return `${bagian[0][0]}${bagian[bagian.length - 1][0]}`.toUpperCase();
 }

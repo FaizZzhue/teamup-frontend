@@ -43,8 +43,9 @@ export function TaskFormCard({ anggotaAktif, judul, deskripsi, ditugaskanKe, sta
               <Select id="task-assignee" value={ditugaskanKe} onChange={(e) => onDitugaskanKeChange(e.target.value)}>
                 <option value="">-- Belum ditentukan --</option>
                 {anggotaAktif.map((a) => {
-                  const user = typeof a.pengguna === 'object' ? a.pengguna : null;
-                  const id = typeof a.pengguna === 'object' ? a.pengguna._id : a.pengguna;
+                  const user = a.pengguna && typeof a.pengguna === 'object' ? a.pengguna : null;
+                  const id = user ? user._id : (typeof a.pengguna === 'string' ? a.pengguna : '');
+                  if (!id) return null;
                   return <option key={a._id} value={id}>{user ? `${user.namaLengkap} (${a.peran})` : a.peran}</option>;
                 })}
               </Select>

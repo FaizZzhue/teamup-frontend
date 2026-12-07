@@ -25,9 +25,9 @@ export function DashboardTodoSection({ tim, rekrutmen }: DashboardTodoSectionPro
   const fallbackRekrutmen = rekrutmen.slice(0, 2).map((r) => ({
     id: r._id,
     judul: r.judul,
-    tag: typeof r.kompetisi === 'object' ? r.kompetisi.kategori : 'Rekrutmen',
+    tag: r.kompetisi && typeof r.kompetisi === 'object' ? r.kompetisi.kategori : 'Rekrutmen',
     status: r.komitmen,
-    orang: typeof r.ketua === 'object' ? r.ketua.namaLengkap : 'Ketua Tim',
+    orang: r.ketua && typeof r.ketua === 'object' ? r.ketua.namaLengkap : 'Ketua Tim',
     to: `/rekrutmen/${r._id}`,
   }));
 

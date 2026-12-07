@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Bell, Search, UserCircle } from 'lucide-react';
+import { Bell, LogOut, Search, UserCircle } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
@@ -10,9 +10,10 @@ import type { Pengguna } from '@/types/auth';
 interface MobileHeaderProps {
   pengguna: Pengguna | null;
   onOpenCommand: () => void;
+  onLogout: () => void;
 }
 
-export function MobileHeader({ pengguna, onOpenCommand }: MobileHeaderProps) {
+export function MobileHeader({ pengguna, onOpenCommand, onLogout }: MobileHeaderProps) {
   const { pathname } = useLocation();
   const diNotifikasi = pathname.startsWith('/notifikasi');
   const diProfil = pathname.startsWith('/profil');
@@ -35,6 +36,9 @@ export function MobileHeader({ pengguna, onOpenCommand }: MobileHeaderProps) {
             </Button>
             <Button asChild variant="ghost" size="icon" aria-label="Profil" className={cn('h-8 w-8 rounded-full', diProfil ? 'bg-primary text-primary-foreground' : '')}>
               <Link to="/profil"><UserCircle className="h-4 w-4" /></Link>
+            </Button>
+            <Button type="button" variant="ghost" size="icon" aria-label="Keluar" className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive" onClick={onLogout}>
+              <LogOut className="h-4 w-4" />
             </Button>
           </>
         ) : (

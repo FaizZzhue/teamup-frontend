@@ -12,7 +12,7 @@ export function LandingPage() {
   return (
     <div className="min-h-screen bg-[#0b0c0e] text-white">
       <main>
-        <HeroSection totalKompetisi={data.kompetisi.length} totalRekrutmen={data.rekrutmen.length} />
+        <HeroSection totalKompetisi={data.totalKompetisi} totalRekrutmen={data.totalRekrutmen} />
         <EnergySection />
         <TalentShowcaseSection rekrutmen={data.rekrutmen} />
         <ArenaShowcaseSection />

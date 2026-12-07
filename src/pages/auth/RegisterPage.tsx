@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { LoadingState } from '@/components/feedback/StateBlock';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { AuthShowcasePanel } from '@/features/auth/AuthShowcasePanel';
 import { RegisterForm } from '@/features/auth/RegisterForm';
@@ -6,9 +7,10 @@ import { useAuth } from '@/hooks/useAuth';
 import type { PayloadDaftar } from '@/types/auth';
 
 export function RegisterPage() {
-  const { pengguna, register } = useAuth();
+  const { pengguna, memuatSesi, register } = useAuth();
   const navigate = useNavigate();
 
+  if (memuatSesi) return <div className="mx-auto max-w-md p-8"><LoadingState label="Memverifikasi sesi..." /></div>;
   if (pengguna) return <Navigate to="/dashboard" replace />;
 
   async function handleRegister(payload: PayloadDaftar) {

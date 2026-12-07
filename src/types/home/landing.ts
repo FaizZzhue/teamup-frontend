@@ -38,4 +38,6 @@ export interface LandingArenaSlide {
 export interface LandingPreviewData {
   kompetisi: Kompetisi[];
   rekrutmen: Rekrutmen[];
+  totalKompetisi: number;
+  totalRekrutmen: number;
 }
