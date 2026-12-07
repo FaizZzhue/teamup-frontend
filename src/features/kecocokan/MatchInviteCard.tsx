@@ -4,9 +4,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { BADGE_STATUS_KEPUTUSAN } from '@/constants/status-badges';
+import { BADGE_STATUS_KEPUTUSAN } from '@/constants/dashboard/status-badges';
 import { formatTanggal } from '@/lib/formatters';
-import type { Kecocokan } from '@/types/kecocokan';
+import type { Kecocokan } from '@/types/dashboard/kecocokan';
 
 interface MatchInviteCardProps {
   item: Kecocokan;

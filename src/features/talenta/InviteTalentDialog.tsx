@@ -4,11 +4,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { useInviteTalentForm } from '@/hooks/useInviteTalentForm';
+import { useInviteTalentForm } from '@/hooks/dashboard/useInviteTalentForm';
 import type { KandidatTalenta } from '@/types/auth';
-import type { PayloadUndangKecocokan } from '@/types/kecocokan';
-import type { Rekrutmen } from '@/types/rekrutmen';
-import type { Tim } from '@/types/tim';
+import type { PayloadUndangKecocokan } from '@/types/dashboard/kecocokan';
+import type { Rekrutmen } from '@/types/dashboard/rekrutmen';
+import type { Tim } from '@/types/dashboard/tim';
 
 interface InviteTalentDialogProps {
   open: boolean;

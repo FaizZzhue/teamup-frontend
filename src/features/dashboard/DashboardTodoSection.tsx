@@ -1,8 +1,8 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ambilInisial } from '@/lib/formatters';
-import type { Rekrutmen } from '@/types/rekrutmen';
-import type { Tim } from '@/types/tim';
+import type { Rekrutmen } from '@/types/dashboard/rekrutmen';
+import type { Tim } from '@/types/dashboard/tim';
 
 interface DashboardTodoSectionProps {
   tim: Tim[];

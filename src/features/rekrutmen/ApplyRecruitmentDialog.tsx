@@ -5,8 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { useApplyRecruitmentForm } from '@/hooks/useApplyRecruitmentForm';
-import type { PayloadLamarRekrutmen, PeranDibutuhkan } from '@/types/rekrutmen';
+import { useApplyRecruitmentForm } from '@/hooks/dashboard/useApplyRecruitmentForm';
+import type { PayloadLamarRekrutmen, PeranDibutuhkan } from '@/types/dashboard/rekrutmen';
 
 interface ApplyRecruitmentDialogProps {
   open: boolean;

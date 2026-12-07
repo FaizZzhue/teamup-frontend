@@ -2,7 +2,7 @@ import { Alert } from '@/components/ui/alert';
 import { ProfileAcademicForm } from '@/features/profil/ProfileAcademicForm';
 import { ProfilePortfolioSection } from '@/features/profil/ProfilePortfolioSection';
 import { ProfileStrengthCard } from '@/features/profil/ProfileStrengthCard';
-import { useProfileEditor } from '@/hooks/useProfileEditor';
+import { useProfileEditor } from '@/hooks/dashboard/useProfileEditor';
 import type { PayloadUbahProfil, Pengguna } from '@/types/auth';
 
 interface ProfileEditorProps {

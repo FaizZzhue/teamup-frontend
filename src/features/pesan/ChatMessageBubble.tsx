@@ -1,7 +1,7 @@
 import { Check, CheckCheck } from 'lucide-react';
 import { ambilInisial, formatWaktuSingkat } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import type { Pesan } from '@/types/komunikasi';
+import type { Pesan } from '@/types/dashboard/komunikasi';
 
 interface ChatMessageBubbleProps {
   msg: Pesan;

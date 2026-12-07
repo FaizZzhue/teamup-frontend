@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import type { Rekrutmen } from '@/types/rekrutmen';
+import type { Rekrutmen } from '@/types/dashboard/rekrutmen';
 
 interface RecruitmentDetailCardProps {
   rekrutmen: Rekrutmen;

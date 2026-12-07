@@ -4,7 +4,7 @@ import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatTanggal, hitungSisaHari } from '@/lib/formatters';
-import type { Kompetisi } from '@/types/kompetisi';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
 
 interface CompetitionCardProps {
   kompetisi: Kompetisi;

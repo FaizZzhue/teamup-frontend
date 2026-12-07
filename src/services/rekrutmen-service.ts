@@ -1,7 +1,7 @@
 import { apiRequest } from '@/lib/api-client';
 import type { ResponsApi, ResponsPaginasi } from '@/types/api';
-import type { PayloadBuatRekrutmen, PayloadLamarRekrutmen, PayloadProsesPelamar, Pelamar, QueryRekrutmen, Rekrutmen } from '@/types/rekrutmen';
-import type { Tim } from '@/types/tim';
+import type { PayloadBuatRekrutmen, PayloadLamarRekrutmen, PayloadProsesPelamar, Pelamar, QueryRekrutmen, Rekrutmen } from '@/types/dashboard/rekrutmen';
+import type { Tim } from '@/types/dashboard/tim';
 
 export const rekrutmenService = {
   ambilSemua(query?: QueryRekrutmen) {

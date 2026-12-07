@@ -1,8 +1,8 @@
 import { ArrowUpRight, Briefcase, Plus, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatTanggal } from '@/lib/formatters';
-import type { Kompetisi } from '@/types/kompetisi';
-import type { Rekrutmen } from '@/types/rekrutmen';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
+import type { Rekrutmen } from '@/types/dashboard/rekrutmen';
 
 interface DashboardAssignmentsSectionProps {
   rekrutmen: Rekrutmen[];

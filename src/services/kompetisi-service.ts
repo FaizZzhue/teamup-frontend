@@ -1,6 +1,6 @@
 import { apiRequest } from '@/lib/api-client';
 import type { ResponsApi, ResponsPaginasi } from '@/types/api';
-import type { Kompetisi, PayloadKompetisi, QueryKompetisi } from '@/types/kompetisi';
+import type { Kompetisi, PayloadKompetisi, QueryKompetisi } from '@/types/dashboard/kompetisi';
 
 export const kompetisiService = {
   ambilSemua(query?: QueryKompetisi) {

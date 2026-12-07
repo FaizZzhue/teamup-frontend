@@ -1,6 +1,6 @@
 import { apiRequest } from '@/lib/api-client';
 import type { ResponsApi } from '@/types/api';
-import type { PayloadTugasTim, PayloadUbahTugasTim, Tim, TugasTim } from '@/types/tim';
+import type { PayloadTugasTim, PayloadUbahTugasTim, Tim, TugasTim } from '@/types/dashboard/tim';
 
 export const timService = {
   ambilTimSaya() {

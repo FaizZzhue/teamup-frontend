@@ -5,11 +5,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { OPSI_KOMITMEN } from '@/constants/navigation';
+import { OPSI_KOMITMEN } from '@/constants/dashboard/navigation';
 import { RoleRequirementRows } from '@/features/rekrutmen/RoleRequirementRows';
-import { useCreateRecruitmentForm } from '@/hooks/useCreateRecruitmentForm';
-import type { Kompetisi } from '@/types/kompetisi';
-import type { PayloadBuatRekrutmen, TingkatKomitmen } from '@/types/rekrutmen';
+import { useCreateRecruitmentForm } from '@/hooks/dashboard/useCreateRecruitmentForm';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
+import type { PayloadBuatRekrutmen, TingkatKomitmen } from '@/types/dashboard/rekrutmen';
 
 interface CreateRecruitmentDialogProps {
   open: boolean;

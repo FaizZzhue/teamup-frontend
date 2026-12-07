@@ -4,7 +4,7 @@ import { LoadingState } from '@/components/feedback/StateBlock';
 import { Input } from '@/components/ui/input';
 import { ambilInisial } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import type { TargetObrolan } from '@/types/komunikasi';
+import type { TargetObrolan } from '@/types/dashboard/komunikasi';
 
 interface ChatSidebarProps {
   loading: boolean;

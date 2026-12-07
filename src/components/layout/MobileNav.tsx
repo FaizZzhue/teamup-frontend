@@ -3,7 +3,7 @@ import { Bell, Search, UserCircle } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { MENU_MOBILE } from '@/constants/navigation';
+import { MENU_MOBILE } from '@/constants/dashboard/navigation';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
 

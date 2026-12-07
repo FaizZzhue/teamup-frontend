@@ -2,7 +2,7 @@ import { Bell, Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { MENU_UTAMA } from '@/constants/navigation';
+import { MENU_UTAMA } from '@/constants/dashboard/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 

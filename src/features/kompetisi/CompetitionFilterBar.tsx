@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { KATEGORI_KOMPETISI_UMUM } from '@/constants/navigation';
+import { KATEGORI_KOMPETISI_UMUM } from '@/constants/dashboard/navigation';
 import { cn } from '@/lib/utils';
 
 interface CompetitionFilterBarProps {

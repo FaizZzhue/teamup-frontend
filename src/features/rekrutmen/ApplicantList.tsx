@@ -2,9 +2,9 @@ import { Check, ExternalLink, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { BADGE_STATUS_KEPUTUSAN } from '@/constants/status-badges';
+import { BADGE_STATUS_KEPUTUSAN } from '@/constants/dashboard/status-badges';
 import { formatTanggal } from '@/lib/formatters';
-import type { Pelamar } from '@/types/rekrutmen';
+import type { Pelamar } from '@/types/dashboard/rekrutmen';
 
 interface ApplicantListProps {
   pelamar: Pelamar[];

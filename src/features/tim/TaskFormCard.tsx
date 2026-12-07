@@ -6,8 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { OPSI_STATUS_TUGAS } from '@/constants/navigation';
-import type { AnggotaTim, StatusTugas } from '@/types/tim';
+import { OPSI_STATUS_TUGAS } from '@/constants/dashboard/navigation';
+import type { AnggotaTim, StatusTugas } from '@/types/dashboard/tim';
 
 interface TaskFormCardProps {
   anggotaAktif: AnggotaTim[];

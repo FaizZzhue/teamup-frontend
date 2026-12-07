@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatTanggal, hitungSisaHari } from '@/lib/formatters';
-import type { Kompetisi } from '@/types/kompetisi';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
 
 interface CompetitionDetailCardProps {
   kompetisi: Kompetisi;

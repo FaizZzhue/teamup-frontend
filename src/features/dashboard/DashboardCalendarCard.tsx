@@ -1,10 +1,10 @@
 import { Calendar, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HARI_SINGKAT } from '@/constants/navigation';
+import { HARI_SINGKAT } from '@/constants/dashboard/navigation';
 import { formatTanggal } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import type { Kompetisi } from '@/types/kompetisi';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
 
 function buatMinggu(offsetMinggu: number): Date[] {
   const now = new Date();

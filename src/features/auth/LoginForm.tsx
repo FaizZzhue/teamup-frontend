@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PasswordInput } from '@/components/ui/password-input';
-import { useLoginForm } from '@/hooks/useLoginForm';
+import { useLoginForm } from '@/hooks/auth/useLoginForm';
 import type { PayloadMasuk } from '@/types/auth';
 
 export function LoginForm({ onSubmit }: { onSubmit: (payload: PayloadMasuk) => Promise<void> }) {

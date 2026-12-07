@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BlurText } from '@/components/reactbits/BlurText';
-import { CategoryArtwork } from '@/features/dashboard/CategoryArtwork';
+import { CategoryArtwork } from '@/components/reactbits/CategoryArtwork';
 
 export function AuthShowcasePanel() {
   return (

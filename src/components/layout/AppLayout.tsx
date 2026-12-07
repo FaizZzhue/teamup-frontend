@@ -6,7 +6,7 @@ import { SidebarNav } from '@/components/layout/SidebarNav';
 import { TopBar } from '@/components/layout/TopBar';
 import { CommandPalette } from '@/components/reactbits/CommandPalette';
 import { useAuth } from '@/hooks/useAuth';
-import { useSidebarState } from '@/hooks/useSidebarState';
+import { useSidebarState } from '@/hooks/dashboard/useSidebarState';
 
 export function AppLayout() {
   const { pengguna, logout } = useAuth();

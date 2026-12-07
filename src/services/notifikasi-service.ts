@@ -1,6 +1,6 @@
 import { apiRequest } from '@/lib/api-client';
 import type { ResponsApi } from '@/types/api';
-import type { Notifikasi, ResponsNotifikasi, TipeNotifikasi } from '@/types/komunikasi';
+import type { Notifikasi, ResponsNotifikasi, TipeNotifikasi } from '@/types/dashboard/komunikasi';
 
 export const notifikasiService = {
   ambilDaftar(query?: { hanyaBelumDibaca?: boolean; tipe?: TipeNotifikasi | ''; halaman?: number; batas?: number }) {

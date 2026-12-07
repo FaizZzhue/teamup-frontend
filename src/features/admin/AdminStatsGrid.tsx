@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import type { StatistikAdmin } from '@/types/komunikasi';
+import type { StatistikAdmin } from '@/types/dashboard/komunikasi';
 
 export function AdminStatsGrid({ statistik }: { statistik: StatistikAdmin }) {
   return (

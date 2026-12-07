@@ -3,8 +3,8 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { KATEGORI_KOMPETISI_UMUM, OPSI_KOMITMEN } from '@/constants/navigation';
-import type { TingkatKomitmen } from '@/types/rekrutmen';
+import { KATEGORI_KOMPETISI_UMUM, OPSI_KOMITMEN } from '@/constants/dashboard/navigation';
+import type { TingkatKomitmen } from '@/types/dashboard/rekrutmen';
 
 interface RecruitmentFilterBarProps {
   cariInput: string;

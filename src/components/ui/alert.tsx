@@ -1,6 +1,6 @@
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import * as React from 'react';
-import { ALERT_STYLES } from '@/constants/status-badges';
+import { ALERT_STYLES } from '@/constants/dashboard/status-badges';
 import { cn } from '@/lib/utils';
 
 interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {

@@ -4,7 +4,7 @@ import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ambilInisial } from '@/lib/formatters';
-import type { Tim } from '@/types/tim';
+import type { Tim } from '@/types/dashboard/tim';
 
 interface TeamCardProps {
   tim: Tim;

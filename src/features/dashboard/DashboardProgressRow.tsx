@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ScoreRing } from '@/components/reactbits/ScoreRing';
 import type { Pengguna } from '@/types/auth';
-import type { DashboardData } from '@/types/ui';
+import type { DashboardData } from '@/types/dashboard/ui';
 
 interface DashboardProgressRowProps {
   pengguna: Pengguna | null;

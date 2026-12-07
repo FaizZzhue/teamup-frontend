@@ -2,11 +2,11 @@ import { Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
-import { LABEL_STATUS_TUGAS, OPSI_STATUS_TUGAS } from '@/constants/navigation';
-import { BADGE_STATUS_TUGAS } from '@/constants/status-badges';
+import { LABEL_STATUS_TUGAS, OPSI_STATUS_TUGAS } from '@/constants/dashboard/navigation';
+import { BADGE_STATUS_TUGAS } from '@/constants/dashboard/status-badges';
 import { formatTanggal } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import type { StatusTugas, TugasTim } from '@/types/tim';
+import type { StatusTugas, TugasTim } from '@/types/dashboard/tim';
 
 interface TaskColumnCardProps {
   status: StatusTugas;

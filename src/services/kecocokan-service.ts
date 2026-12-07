@@ -1,7 +1,7 @@
 import { apiRequest } from '@/lib/api-client';
 import type { ResponsApi } from '@/types/api';
-import type { DaftarKecocokan, Kecocokan, PayloadResponKecocokan, PayloadUndangKecocokan, StatusKecocokan } from '@/types/kecocokan';
-import type { Tim } from '@/types/tim';
+import type { DaftarKecocokan, Kecocokan, PayloadResponKecocokan, PayloadUndangKecocokan, StatusKecocokan } from '@/types/dashboard/kecocokan';
+import type { Tim } from '@/types/dashboard/tim';
 
 export const kecocokanService = {
   ambilDaftar(query?: { arah?: 'semua' | 'masuk' | 'keluar'; status?: StatusKecocokan | '' }) {

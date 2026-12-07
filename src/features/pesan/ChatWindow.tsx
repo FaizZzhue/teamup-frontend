@@ -5,9 +5,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ChatMessageBubble } from '@/features/pesan/ChatMessageBubble';
-import { useChatWindow } from '@/hooks/useChatWindow';
+import { useChatWindow } from '@/hooks/dashboard/useChatWindow';
 import { ambilInisial } from '@/lib/formatters';
-import type { RiwayatPercakapan } from '@/types/komunikasi';
+import type { RiwayatPercakapan } from '@/types/dashboard/komunikasi';
 
 interface ChatWindowProps {
   percakapan: RiwayatPercakapan;

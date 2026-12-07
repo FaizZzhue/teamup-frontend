@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { getErrorMessage } from '@/lib/api-client';
 import { formatTanggal, formatWaktuSingkat } from '@/lib/formatters';
 import { kecocokanService } from '@/services/kecocokan-service';
-import type { Kecocokan } from '@/types/kecocokan';
-import type { Notifikasi } from '@/types/komunikasi';
+import type { Kecocokan } from '@/types/dashboard/kecocokan';
+import type { Notifikasi } from '@/types/dashboard/komunikasi';
 
 interface DashboardRightPanelsProps {
   notifikasi: Notifikasi | null;

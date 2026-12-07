@@ -2,15 +2,15 @@ import { Bell, PanelLeftClose, PanelLeftOpen, Plus, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
-import { MENU_UTAMA } from '@/constants/navigation';
+import { MENU_UTAMA } from '@/constants/dashboard/navigation';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
 
 function ambilJudulHalaman(pathname: string): string {
-  if (pathname === '/') return 'Dashboard';
+  if (pathname === '/' || pathname.startsWith('/dashboard')) return 'Dashboard';
   if (pathname.startsWith('/notifikasi')) return 'Notifikasi';
   if (pathname.startsWith('/admin')) return 'Admin';
-  const match = MENU_UTAMA.find((item) => item.to !== '/' && pathname.startsWith(item.to));
+  const match = MENU_UTAMA.find((item) => pathname.startsWith(item.to));
   return match ? match.label : 'TEAMUP';
 }
 

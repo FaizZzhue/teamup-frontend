@@ -2,7 +2,7 @@ import { ArrowUpRight, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
 import { Badge } from '@/components/ui/badge';
-import type { Rekrutmen } from '@/types/rekrutmen';
+import type { Rekrutmen } from '@/types/dashboard/rekrutmen';
 
 export function RecruitmentCard({ rekrutmen }: { rekrutmen: Rekrutmen }) {
   const ketua = typeof rekrutmen.ketua === 'object' ? rekrutmen.ketua : null;

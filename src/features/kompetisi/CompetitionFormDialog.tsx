@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CompetitionForm } from '@/features/kompetisi/CompetitionForm';
-import type { Kompetisi, PayloadKompetisi } from '@/types/kompetisi';
+import type { Kompetisi, PayloadKompetisi } from '@/types/dashboard/kompetisi';
 
 interface CompetitionFormDialogProps {
   open: boolean;

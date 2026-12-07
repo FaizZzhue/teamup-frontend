@@ -4,9 +4,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { KATEGORI_KOMPETISI_UMUM } from '@/constants/navigation';
-import { useCompetitionForm } from '@/hooks/useCompetitionForm';
-import type { Kompetisi, PayloadKompetisi, StatusKompetisi } from '@/types/kompetisi';
+import { KATEGORI_KOMPETISI_UMUM } from '@/constants/dashboard/navigation';
+import { useCompetitionForm } from '@/hooks/dashboard/useCompetitionForm';
+import type { Kompetisi, PayloadKompetisi, StatusKompetisi } from '@/types/dashboard/kompetisi';
 
 interface CompetitionFormProps {
   initialData?: Kompetisi | null;

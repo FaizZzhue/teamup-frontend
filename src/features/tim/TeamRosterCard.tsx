@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ambilInisial } from '@/lib/formatters';
-import type { AnggotaTim, Tim } from '@/types/tim';
+import type { AnggotaTim, Tim } from '@/types/dashboard/tim';
 
 interface TeamRosterCardProps {
   tim: Tim;

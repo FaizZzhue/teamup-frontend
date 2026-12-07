@@ -1,9 +1,9 @@
 import { Plus, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BlurText } from '@/components/reactbits/BlurText';
-import { CategoryArtwork } from '@/features/dashboard/CategoryArtwork';
+import { CategoryArtwork } from '@/components/reactbits/CategoryArtwork';
 import type { Pengguna } from '@/types/auth';
-import type { Kompetisi } from '@/types/kompetisi';
+import type { Kompetisi } from '@/types/dashboard/kompetisi';
 
 interface DashboardHeroRowProps {
   pengguna: Pengguna | null;

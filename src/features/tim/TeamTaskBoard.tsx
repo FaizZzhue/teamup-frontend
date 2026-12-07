@@ -2,11 +2,11 @@ import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { OPSI_STATUS_TUGAS } from '@/constants/navigation';
+import { OPSI_STATUS_TUGAS } from '@/constants/dashboard/navigation';
 import { TaskColumnCard } from '@/features/tim/TaskColumnCard';
 import { TaskFormCard } from '@/features/tim/TaskFormCard';
-import { useTeamTaskBoard } from '@/hooks/useTeamTaskBoard';
-import type { AnggotaTim, PayloadTugasTim, StatusTugas, TugasTim } from '@/types/tim';
+import { useTeamTaskBoard } from '@/hooks/dashboard/useTeamTaskBoard';
+import type { AnggotaTim, PayloadTugasTim, StatusTugas, TugasTim } from '@/types/dashboard/tim';
 
 interface TeamTaskBoardProps {
   tugas: TugasTim[];

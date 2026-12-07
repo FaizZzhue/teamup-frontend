@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { MENU_UTAMA } from '@/constants/navigation';
+import { MENU_UTAMA } from '@/constants/dashboard/navigation';
 import { ambilInisial } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
