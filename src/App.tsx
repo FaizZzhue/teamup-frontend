@@ -5,21 +5,22 @@ import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
 import { AuthProvider } from '@/contexts/AuthProvider';
 import { ThemeProvider } from '@/contexts/ThemeProvider';
 import { useTheme } from '@/hooks/useTheme';
-import { AdminPage } from '@/pages/AdminPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { KecocokanPage } from '@/pages/KecocokanPage';
-import { KompetisiDetailPage } from '@/pages/KompetisiDetailPage';
-import { KompetisiPage } from '@/pages/KompetisiPage';
-import { LoginPage } from '@/pages/LoginPage';
-import { NotifikasiPage } from '@/pages/NotifikasiPage';
-import { PesanPage } from '@/pages/PesanPage';
-import { ProfilPage } from '@/pages/ProfilPage';
-import { RegisterPage } from '@/pages/RegisterPage';
-import { RekrutmenDetailPage } from '@/pages/RekrutmenDetailPage';
-import { RekrutmenPage } from '@/pages/RekrutmenPage';
-import { TalentaPage } from '@/pages/TalentaPage';
-import { TimDetailPage } from '@/pages/TimDetailPage';
-import { TimPage } from '@/pages/TimPage';
+import { AdminPage } from '@/pages/dashboard/AdminPage';
+import { DashboardPage } from '@/pages/dashboard/DashboardPage';
+import { KecocokanPage } from '@/pages/dashboard/KecocokanPage';
+import { KompetisiDetailPage } from '@/pages/dashboard/KompetisiDetailPage';
+import { KompetisiPage } from '@/pages/dashboard/KompetisiPage';
+import { LandingPage } from '@/pages/home/LandingPage';
+import { LoginPage } from '@/pages/auth/LoginPage';
+import { NotifikasiPage } from '@/pages/dashboard/NotifikasiPage';
+import { PesanPage } from '@/pages/dashboard/PesanPage';
+import { ProfilPage } from '@/pages/dashboard/ProfilPage';
+import { RegisterPage } from '@/pages/auth/RegisterPage';
+import { RekrutmenDetailPage } from '@/pages/dashboard/RekrutmenDetailPage';
+import { RekrutmenPage } from '@/pages/dashboard/RekrutmenPage';
+import { TalentaPage } from '@/pages/dashboard/TalentaPage';
+import { TimDetailPage } from '@/pages/dashboard/TimDetailPage';
+import { TimPage } from '@/pages/dashboard/TimPage';
 
 function ThemedToaster() {
   const { theme } = useTheme();
@@ -33,23 +34,23 @@ export default function App() {
         <AuthProvider>
           <ThemedToaster />
           <Routes>
+            <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
-            <Route element={<AppLayout />}>
-              <Route index element={<DashboardPage />} />
+            <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+              <Route path="dashboard" element={<DashboardPage />} />
               <Route path="kompetisi" element={<KompetisiPage />} />
               <Route path="kompetisi/:id" element={<KompetisiDetailPage />} />
               <Route path="rekrutmen" element={<RekrutmenPage />} />
               <Route path="rekrutmen/:id" element={<RekrutmenDetailPage />} />
-
-              <Route path="talenta" element={<ProtectedRoute><TalentaPage /></ProtectedRoute>} />
-              <Route path="kecocokan" element={<ProtectedRoute><KecocokanPage /></ProtectedRoute>} />
-              <Route path="tim" element={<ProtectedRoute><TimPage /></ProtectedRoute>} />
-              <Route path="tim/:id" element={<ProtectedRoute><TimDetailPage /></ProtectedRoute>} />
-              <Route path="pesan" element={<ProtectedRoute><PesanPage /></ProtectedRoute>} />
-              <Route path="notifikasi" element={<ProtectedRoute><NotifikasiPage /></ProtectedRoute>} />
-              <Route path="profil" element={<ProtectedRoute><ProfilPage /></ProtectedRoute>} />
+              <Route path="talenta" element={<TalentaPage />} />
+              <Route path="kecocokan" element={<KecocokanPage />} />
+              <Route path="tim" element={<TimPage />} />
+              <Route path="tim/:id" element={<TimDetailPage />} />
+              <Route path="pesan" element={<PesanPage />} />
+              <Route path="notifikasi" element={<NotifikasiPage />} />
+              <Route path="profil" element={<ProfilPage />} />
               <Route path="admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminPage /></ProtectedRoute>} />
             </Route>
 

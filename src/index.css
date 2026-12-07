@@ -118,3 +118,12 @@ input:-webkit-autofill:focus {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes teamup-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: teamup-marquee 26s linear infinite;
+}
