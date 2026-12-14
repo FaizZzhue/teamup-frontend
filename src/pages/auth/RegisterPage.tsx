@@ -1,5 +1,6 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { LoadingState } from '@/components/feedback/StateBlock';
+import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { AuthShowcasePanel } from '@/features/auth/AuthShowcasePanel';
 import { RegisterForm } from '@/features/auth/RegisterForm';
@@ -29,7 +30,7 @@ export function RegisterPage() {
           </div>
 
           <Link to="/" className="mb-6 flex items-center gap-2 lg:hidden">
-            <span className="h-5 w-5 rotate-45 rounded-[4px] border-2 border-foreground bg-yellow-brand" />
+            <DotMatrixMark size={20} className="text-brand-ink" />
             <span className="font-display text-lg font-extrabold tracking-tight">TEAMUP</span>
           </Link>
 

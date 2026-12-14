@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
+import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 import { Button } from '@/components/ui/button';
 import { MENU_UTAMA } from '@/constants/dashboard/navigation';
 import { ambilInisial } from '@/lib/formatters';
@@ -22,8 +23,8 @@ export function SidebarNav({ pengguna, collapsed, onLogout }: SidebarNavProps) {
       )}
     >
       <div className="flex min-h-0 flex-1 flex-col">
-        <Link to="/" className="flex items-center justify-center gap-2.5 py-1">
-          <span className="h-5 w-5 shrink-0 rotate-45 rounded-[5px] border-2 border-foreground bg-yellow-brand shadow-xs" />
+        <Link to="/" className="flex items-center justify-center gap-2 py-1">
+          <DotMatrixMark size={20} className="text-brand-ink" />
           {!collapsed && <span className="font-display text-base font-extrabold tracking-tight">TEAMUP</span>}
         </Link>
 

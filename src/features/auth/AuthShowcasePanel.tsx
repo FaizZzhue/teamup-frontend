@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { BlurText } from '@/components/reactbits/BlurText';
 import { CategoryArtwork } from '@/components/reactbits/CategoryArtwork';
+import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 
 export function AuthShowcasePanel() {
   return (
     <div className="relative hidden overflow-hidden rounded-[28px] border border-border/40 bg-obsidian p-10 text-obsidian-foreground transition-colors lg:flex lg:flex-col lg:justify-between">
-      <Link to="/" className="inline-flex items-center gap-2.5">
-        <span className="h-5 w-5 rotate-45 rounded-[5px] border-2 border-obsidian-foreground bg-yellow-brand" />
+      <Link to="/" className="inline-flex items-center gap-2">
+        <DotMatrixMark size={20} className="text-primary dark:text-lime-700" />
         <span className="font-display text-base font-extrabold tracking-tight">TEAMUP</span>
       </Link>
 

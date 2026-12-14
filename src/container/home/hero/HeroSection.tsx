@@ -43,7 +43,6 @@ export function HeroSection({ totalKompetisi, totalRekrutmen }: HeroSectionProps
 
         <div className="mt-16 flex flex-col items-start justify-between gap-8 sm:mt-24 md:flex-row md:items-end">
           <HeroStatCard totalKompetisi={totalKompetisi} totalRekrutmen={totalRekrutmen} />
-          <p className="hidden text-[11px] text-white/60 lg:block">Perjalanan tim kompetisi Anda dimulai di sini</p>
           <Link
             to={pengguna ? '/dashboard' : '/register'}
             className="group inline-flex items-center gap-3 border-b border-primary pb-1.5 font-display text-sm font-bold tracking-wider uppercase text-primary transition-opacity hover:opacity-85"

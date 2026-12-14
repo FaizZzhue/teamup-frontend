@@ -30,9 +30,13 @@ export function useTalentShowcase(rekrutmen: Rekrutmen[]) {
     return liveCards.length >= 2 ? liveCards : [...liveCards, ...LANDING_SHOWCASE_FALLBACK.slice(liveCards.length)];
   }, [rekrutmen]);
 
+  function scrollPrev() {
+    trackRef.current?.scrollBy({ left: -520, behavior: 'smooth' });
+  }
+
   function scrollNext() {
     trackRef.current?.scrollBy({ left: 520, behavior: 'smooth' });
   }
 
-  return { trackRef, cards, scrollNext };
+  return { trackRef, cards, scrollPrev, scrollNext };
 }

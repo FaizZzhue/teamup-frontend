@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Bell, LogOut, Search, UserCircle } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { MENU_MOBILE } from '@/constants/dashboard/navigation';
@@ -21,7 +22,7 @@ export function MobileHeader({ pengguna, onOpenCommand, onLogout }: MobileHeader
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur-md lg:hidden">
       <Link to="/" className="flex items-center gap-2 font-display font-extrabold">
-        <span className="h-5 w-5 rotate-45 rounded-[4px] border-2 border-foreground bg-yellow-brand" />
+        <DotMatrixMark size={20} className="text-brand-ink" />
         <span>TEAMUP</span>
       </Link>
       <div className="flex items-center gap-1.5">

@@ -5,10 +5,10 @@ export function LandingFooter() {
   return (
     <footer className="border-t border-white/10 bg-[#08090c] px-5 py-6 text-xs text-white/55 sm:px-10">
       <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex items-center gap-2 font-display font-bold tracking-[0.16em] uppercase text-white">
+        <Link to="/" className="flex items-center gap-2 font-display font-bold tracking-[0.16em] uppercase text-white">
           <DotMatrixMark size={16} className="text-primary" />
           <span>TEAMUP CAMPUS</span>
-        </div>
+        </Link>
 
         <div className="flex flex-wrap items-center gap-6 font-medium">
           <Link to="/kompetisi" className="transition-colors hover:text-primary">Kompetisi</Link>
