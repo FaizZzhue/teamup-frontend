@@ -3,8 +3,8 @@ import { LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 import { Button } from '@/components/ui/button';
+import { UserAvatar } from '@/components/ui/user-avatar';
 import { MENU_UTAMA } from '@/constants/dashboard/navigation';
-import { ambilInisial } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
 
@@ -30,9 +30,11 @@ export function SidebarNav({ pengguna, collapsed, onLogout }: SidebarNavProps) {
 
         <div className={cn('mt-4 flex flex-col items-center text-center', collapsed ? 'mb-3' : 'mb-4')}>
           <div className="relative">
-            <div className={cn('flex items-center justify-center rounded-full bg-muted font-display font-bold text-foreground ring-4 ring-background', collapsed ? 'h-10 w-10 text-xs' : 'h-14 w-14 text-base')}>
-              {pengguna ? ambilInisial(pengguna.namaLengkap) : 'TU'}
-            </div>
+            <UserAvatar
+              src={pengguna?.fotoProfil}
+              nama={pengguna?.namaLengkap}
+              className={cn('ring-4 ring-background', collapsed ? 'h-10 w-10 text-xs' : 'h-14 w-14 text-base')}
+            />
             {pengguna && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-primary ring-2 ring-card" />}
           </div>
           {!collapsed && (

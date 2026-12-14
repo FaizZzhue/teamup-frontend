@@ -25,6 +25,7 @@ export interface PenggunaRingkas {
   universitas: string;
   fakultas: string;
   jurusan: string;
+  fotoProfil?: string;
   spesialisasi: string;
   tersedia: boolean;
   kekuatanProfil: number;
@@ -39,6 +40,7 @@ export interface Pengguna {
   fakultas: string;
   jurusan: string;
   bio: string;
+  fotoProfil?: string;
   spesialisasi: string;
   keahlian: string[];
   portofolio: PortofolioItem[];
@@ -66,6 +68,7 @@ export interface PayloadDaftar {
   fakultas: string;
   jurusan: string;
   bio?: string;
+  fotoProfil?: string;
   spesialisasi?: string;
   keahlian?: string[];
 }
@@ -86,6 +89,7 @@ export interface PayloadUbahProfil {
   fakultas?: string;
   jurusan?: string;
   bio?: string;
+  fotoProfil?: string;
   spesialisasi?: string;
   keahlian?: string[];
   tersedia?: boolean;

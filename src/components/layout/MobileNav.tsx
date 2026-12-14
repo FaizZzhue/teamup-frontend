@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { DotMatrixMark } from '@/components/reactbits/DotMatrixMark';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { UserAvatar } from '@/components/ui/user-avatar';
 import { MENU_MOBILE } from '@/constants/dashboard/navigation';
 import { cn } from '@/lib/utils';
 import type { Pengguna } from '@/types/auth';
@@ -35,8 +36,10 @@ export function MobileHeader({ pengguna, onOpenCommand, onLogout }: MobileHeader
             <Button asChild variant="ghost" size="icon" aria-label="Notifikasi" className={cn('h-8 w-8 rounded-full', diNotifikasi ? 'bg-primary text-primary-foreground' : '')}>
               <Link to="/notifikasi"><Bell className="h-4 w-4" /></Link>
             </Button>
-            <Button asChild variant="ghost" size="icon" aria-label="Profil" className={cn('h-8 w-8 rounded-full', diProfil ? 'bg-primary text-primary-foreground' : '')}>
-              <Link to="/profil"><UserCircle className="h-4 w-4" /></Link>
+            <Button asChild variant="ghost" size="icon" aria-label="Profil" className={cn('h-8 w-8 overflow-hidden rounded-full', diProfil ? 'ring-2 ring-primary' : '')}>
+              <Link to="/profil">
+                {pengguna.fotoProfil ? <UserAvatar src={pengguna.fotoProfil} nama={pengguna.namaLengkap} className="h-7 w-7 text-[10px]" /> : <UserCircle className="h-4 w-4" />}
+              </Link>
             </Button>
             <Button type="button" variant="ghost" size="icon" aria-label="Keluar" className="h-8 w-8 rounded-full text-muted-foreground hover:text-destructive" onClick={onLogout}>
               <LogOut className="h-4 w-4" />
